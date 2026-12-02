@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baraka Market — Sarxil meva va oziq-ovqatlar onlayn do'koni</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- =====================================================================
+         MAXSUS CSS STILLAR, HOVER EFFEKTLAR VA ANIMATSIYALAR
+         ===================================================================== -->
+    <style>
+        :root {
+            --brand-primary: #059669;
+            --brand-dark: #064e3b;
+            --accent-amber: #f59e0b;
+        }
+
+        /* Asosiy animatsiya kalit kadrlari */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-9px) rotate(1deg); }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); }
+            50% { box-shadow: 0 0 0 12px rgba(16, 185, 129, 0); }
+        }
+
+        @keyframes shakeX {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .animate-fade-up {
+            animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .animate-float {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+
+        .pulse-glow {
+            animation: pulseGlow 2.4s infinite;
+        }
+
+        .input-shake {
+            animation: shakeX 0.28s ease-in-out;
+        }
+
+        /* Scroll-reveal animatsiyasi */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-on-scroll.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mahsulot kartasi hover effektlari */
+        .product-card {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 22px 38px -12px rgba(6, 78, 59, 0.16);
+            border-color: #a7f3d0;
+        }
+
+        .product-card .product-img {
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.08);
+        }
+
+        /* Navbar menyu havolalari hover chizig'i */
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0%;
+            height: 2.5px;
+            background-color: var(--brand-primary);
+            border-radius: 999px;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* Maxsus scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10b981;
+        }
+
+        /* Toast bildirishnoma animatsiyasi */
+        .toast-enter {
+            transform: translateX(120%);
+            opacity: 0;
+        }
+        .toast-show {
+            transform: translateX(0);
+            opacity: 1;
+            transition: all 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- =====================================================================
+         1. YUQORI AXBOROT PANELI (TOP BAR)
+         ===================================================================== -->
+    <div class="bg-brand-900 text-brand-50 text-xs sm:text-sm py-2 px-4">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-truck-fast text-amber-400"></i>
+                <span>150 000 so'mdan oshgan xaridlarga <strong>BEPUL yetkazib berish!</strong></span>
+            </div>
+            <div class="hidden md:flex items-center gap-5 text-brand-100">
+                <span><i class="fa-regular fa-clock mr-1 text-amber-400"></i> Har kuni: 08:00 – 23:00</span>
+                <a href="tel:+998712000000" class="hover:text-white transition">
+                    <i class="fa-solid fa-phone mr-1 text-amber-400"></i> +998 (71) 200-00-00
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         2. ASOSIY STICKY NAVBAR (MENYU, QIDIRUV VA SAVATCHA)
+         ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+                <!-- Brend Logotipi -->
+                <a href="#bosh-sahifa" class="flex items-center gap-2.5 group shrink-0">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 text-white flex items-center justify-center shadow-md group-hover:rotate-6 transition-transform duration-300">
+                        <i class="fa-solid fa-basket-shopping text-lg sm:text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-slate-900">Baraka<span class="text-brand-600">Market</span></span>
+                        <span class="block text-[10px] uppercase tracking-widest text-slate-400 font-semibold -mt-1">Onlayn Supermarket</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigatsiya Menyusi -->
+                <nav class="hidden lg:flex items-center gap-6 font-medium text-slate-600">
+                    <a href="#bosh-sahifa" class="nav-link active hover:text-brand-600 transition py-1">Bosh sahifa</a>
+                    <button type="button" onclick="selectCategory('Mevalar')" class="nav-link hover:text-brand-600 transition py-1">Mevalar</button>
+                    <a href="#mahsulotlar" class="nav-link hover:text-brand-600 transition py-1">Barcha mahsulotlar</a>
+                    <a href="#aksiyalar" class="nav-link hover:text-brand-600 transition py-1 flex items-center gap-1.5">
+                        <span>Aksiyalar</span>
+                        <span class="bg-amber-100 text-amber-700 text-[11px] font-bold px-2 py-0.5 rounded-full">-25%</span>
+                    </a>
+                    <a href="#buyurtma-formasi" class="nav-link hover:text-brand-600 transition py-1">Buyurtma berish</a>
+                </nav>
+
+                <!-- Qidiruv, Kod ko'rish va Savatcha tugmalari -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Desktop Qidiruv -->
+                    <div class="relative hidden sm:block w-44 md:w-60">
+                        <input type="text" id="desktopSearch" placeholder="Olma, banan, sut, non..." 
+                               class="w-full pl-9 pr-4 py-2 bg-slate-100 hover:bg-slate-200/70 focus:bg-white border border-transparent focus:border-brand-500 rounded-xl text-sm outline-none transition-all">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    </div>
+
+                    <!-- Kodni yuklab olish tugmasi -->
+                    <button type="button" onclick="downloadSiteHtml()" title="Sayt kodini yuklab olish"
+                            class="hidden md:flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-2.5 rounded-xl font-semibold text-xs transition">
+                        <i class="fa-solid fa-code text-brand-600"></i>
+                        <span>Kod</span>
+                    </button>
+
+                    <!-- Savat Tugmasi -->
+                    <button type="button" onclick="toggleCart(true)" 
+                            class="relative flex items-center gap-2 bg-brand-50 hover:bg-brand-600 text-brand-700 hover:text-white px-3.5 py-2.5 rounded-xl font-semibold text-sm transition-all duration-300 shadow-xs group">
+                        <i class="fa-solid fa-cart-shopping text-base group-hover:scale-110 transition-transform"></i>
+                        <span class="hidden md:inline">Savatcha</span>
+                        <span id="navCartCount" class="bg-brand-600 group-hover:bg-white text-white group-hover:text-brand-700 text-xs font-bold px-2 py-0.5 rounded-full transition-colors">0</span>
+                    </button>
+
+                    <!-- Mobil menyu tugmasi -->
+                    <button type="button" id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Menyu" 
+                            class="lg:hidden p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                        <i id="mobileMenuIcon" class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobil Qidiruv paneli -->
+            <div class="sm:hidden pb-3">
+                <div class="relative">
+                    <input type="text" id="mobileSearch" placeholder="Meva, sabzavot, sut, go'sht qidiring..." 
+                           class="w-full pl-9 pr-4 py-2 bg-slate-100 focus:bg-white border border-slate-200 focus:border-brand-500 rounded-xl text-sm outline-none transition">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobil Ochiladigan Menyu -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-5 space-y-1 shadow-xl">
+            <a href="#bosh-sahifa" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600 transition">
+                <i class="fa-solid fa-house w-6 text-brand-500"></i> Bosh sahifa
+            </a>
+            <button type="button" onclick="selectCategory('Mevalar'); toggleMobileMenu();" class="w-full text-left block px-3 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600 transition">
+                <i class="fa-solid fa-apple-whole w-6 text-rose-500"></i> Sarxil Mevalar
+            </button>
+            <a href="#mahsulotlar" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600 transition">
+                <i class="fa-solid fa-layer-group w-6 text-brand-500"></i> Barcha mahsulotlar
+            </a>
+            <a href="#aksiyalar" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600 transition">
+                <i class="fa-solid fa-tags w-6 text-amber-500"></i> Maxsus aksiyalar
+            </a>
+            <a href="#buyurtma-formasi" onclick="toggleMobileMenu()" class="block px-3 py-3 rounded-xl font-bold bg-brand-600 text-white text-center mt-2 shadow">
+                <i class="fa-solid fa-clipboard-check mr-1"></i> Buyurtma berish
+            </a>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         3. HERO SECTION (BOSH SAHIFA BANNERI)
+         ===================================================================== -->
+    <section id="bosh-sahifa" class="relative overflow-hidden bg-gradient-to-br from-brand-50 via-white to-amber-50/70 pt-8 pb-14 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10 items-center">
+                <!-- Chap ustun -->
+                <div class="lg:col-span-7 space-y-6 animate-fade-up">
+                    <div class="inline-flex items-center gap-2 bg-white border border-brand-200 px-3.5 py-1.5 rounded-full shadow-xs">
+                        <span class="w-2.5 h-2.5 rounded-full bg-brand-500 animate-ping"></span>
+                        <span class="text-xs sm:text-sm font-semibold text-brand-800">Har kuni tonggi soat 06:00 da bog'dan yangi hosil keladi!</span>
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[52px] text-slate-900 leading-[1.15]">
+                        Uyingizga <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-emerald-500">sarxil meva va halol</span> oziq-ovqatlar yetkazamiz!
+                    </h1>
+
+                    <p class="text-slate-600 text-base sm:text-lg max-w-2xl leading-relaxed">
+                        Farg'ona olmalari, Quva anorlari, sarxil sabzavotlar, tabiiy sut mahsulotlari, issiq tandir nonlar va halol go'sht — barchasi hamyonbop narxlarda eshigingiz tagida.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#mahsulotlar" class="pulse-glow inline-flex items-center gap-2.5 bg-brand-600 hover:bg-brand-700 text-white font-semibold px-7 py-4 rounded-2xl shadow-lg shadow-brand-600/25 hover:-translate-y-0.5 transition-all">
+                            <span>Xaridni boshlash</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="#buyurtma-formasi" class="inline-flex items-center gap-2.5 bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-semibold px-7 py-4 rounded-2xl shadow-xs hover:border-brand-400 transition-all">
+                            <i class="fa-solid fa-file-signature text-brand-600"></i>
+                            <span>Buyurtma ma'lumotnomasi</span>
+                        </a>
+                    </div>
+
+                    <!-- Ko'rsatkichlar -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200/70 max-w-lg">
+                        <div>
+                            <p class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">100%</p>
+                            <p class="text-xs sm:text-sm text-slate-500">Tabiiy va sarxil</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-extrabold text-xl sm:text-2xl text-brand-600">45 daq</p>
+                            <p class="text-xs sm:text-sm text-slate-500">Tezkor yetkazish</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">35+ xil</p>
+                            <p class="text-xs sm:text-sm text-slate-500">Kundalik mahsulot</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- O'ng ustun: Vizual Banner -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white animate-float">
+                        <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=900&q=80" 
+                             onerror="this.src='https://placehold.co/800x650/10b981/ffffff?text=Baraka+Market+Mevalar'"
+                             alt="Yangi sarxil mevalar savati" 
+                             class="w-full h-[320px] sm:h-[420px] object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/75 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-5 left-5 right-5 text-white flex items-center justify-between">
+                            <div>
+                                <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-2.5 py-1 rounded-lg uppercase">Vitamin savati</span>
+                                <p class="font-display font-bold text-lg sm:text-xl mt-1">Bog'dan to'g'ri dasturxonga</p>
+                            </div>
+                            <div class="bg-white/20 backdrop-blur-md px-3.5 py-2 rounded-2xl text-right">
+                                <span class="text-xs block text-brand-100">Chegirma</span>
+                                <span class="font-display font-extrabold text-xl text-amber-300">-20%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Suzuvchi mini-karta -->
+                    <div class="hidden sm:flex items-center gap-3 bg-white p-3.5 rounded-2xl shadow-xl border border-slate-100 absolute -bottom-5 -left-6">
+                        <div class="w-12 h-12 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl">
+                            🍎
+                        </div>
+                        <div>
+                            <p class="font-bold text-sm text-slate-900">Farg'ona Qizil Olmasi</p>
+                            <p class="text-xs text-brand-600 font-semibold">18 000 so'm / kg — Yangi terilgan!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         4. KATEGORIYALAR BO'LIMI
+         ===================================================================== -->
+    <section id="kategoriyalar" class="py-10 sm:py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-on-scroll">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+                <span class="text-brand-600 font-bold text-sm uppercase tracking-wider">Bo'limlar</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 mt-1">Mahsulot kategoriyalari</h2>
+            </div>
+            <p class="text-slate-500 text-sm">Kerakli bo'limni tanlang va narxlar bilan tanishing</p>
+        </div>
+
+        <div id="categoryButtons" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 sm:gap-4">
+            <!-- JavaScript orqali dinamik yaratiladi -->
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         5. MAHSULOTLAR KATALOGI (35 XIL MAHSULOT NARXLARI BILAN)
+         ===================================================================== -->
+    <section id="mahsulotlar" class="py-8 sm:py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+            <div>
+                <h2 id="currentCategoryTitle" class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">Barcha iste'mol mahsulotlari</h2>
+                <p id="productCountText" class="text-slate-500 text-sm mt-1">Jami 35 xil saralangan mahsulot mavjud</p>
+            </div>
+
+            <!-- Saralash (Sort) -->
+            <div class="flex items-center gap-3">
+                <label for="sortSelect" class="text-sm font-medium text-slate-600 whitespace-nowrap">Saralash:</label>
+                <select id="sortSelect" onchange="renderProducts()" class="bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm font-medium text-slate-700 outline-none focus:border-brand-500 shadow-xs cursor-pointer">
+                    <option value="default">Ommabop mahsulotlar</option>
+                    <option value="price-asc">Narxi: Arzondan qimmatga</option>
+                    <option value="price-desc">Narxi: Qimmatdan arzonga</option>
+                    <option value="name">Alifbo tartibida (A-Z)</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Mahsulotlar Gridi -->
+        <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-6">
+            <!-- JS orqali mahsulot kartalari chiziladi -->
+        </div>
+
+        <!-- Qidiruv natijasi topilmaganda -->
+        <div id="emptySearchState" class="hidden text-center py-16 bg-white rounded-3xl border border-slate-200/80">
+            <div class="text-5xl mb-3">🔍</div>
+            <h3 class="font-display font-bold text-xl text-slate-800">Afsuski, bunday mahsulot topilmadi</h3>
+            <p class="text-slate-500 text-sm mt-1 mb-5">Boshqa nom bilan qidirib ko'ring yoki barcha kategoriyalarni oching.</p>
+            <button type="button" onclick="resetFilters()" class="bg-brand-600 hover:bg-brand-700 text-white font-semibold px-6 py-2.5 rounded-xl transition">
+                Barcha mahsulotlarni ko'rsatish
+            </button>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         6. AKSIYALAR VA OILAVIY TO'PLAM BANNERI
+         ===================================================================== -->
+    <section id="aksiyalar" class="py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-on-scroll">
+        <div class="bg-gradient-to-r from-brand-800 via-brand-700 to-emerald-600 rounded-3xl p-6 sm:p-10 text-white shadow-xl relative overflow-hidden">
+            <div class="relative z-10 grid md:grid-cols-2 gap-8 items-center">
+                <div class="space-y-4">
+                    <span class="inline-block bg-amber-400 text-slate-950 font-extrabold text-xs px-3 py-1 rounded-full uppercase tracking-wider">Kunlik Maxsus Taklif</span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-4xl leading-tight">Oilaviy ro'zg'or to'plamiga 25% chegirma!</h2>
+                    <p class="text-brand-100 text-sm sm:text-base">
+                        Devzira guruch, kungaboqar yog'i, shakar, mol go'shti, sabzi va qizil olmani birgalikda buyurtma qiling va bepul yetkazib berishga ega bo'ling!
+                    </p>
+                    <div class="pt-2">
+                        <button type="button" onclick="addBundleToCart()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-6 py-3.5 rounded-2xl shadow-lg hover:scale-105 transition-all inline-flex items-center gap-2">
+                            <i class="fa-solid fa-gift"></i>
+                            <span>Oilaviy to'plamni savatga qo'shish</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3 sm:gap-4">
+                    <div class="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/15 hover:bg-white/20 transition">
+                        <span class="text-3xl">🍎</span>
+                        <h4 class="font-bold mt-2">Sarxil Mevalar</h4>
+                        <p class="text-xs text-brand-100 mt-1">Olma, banan, anor, qulupnay, uzum va sitruslar</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/15 hover:bg-white/20 transition">
+                        <span class="text-3xl">🥩</span>
+                        <h4 class="font-bold mt-2">100% Halol Go'sht</h4>
+                        <p class="text-xs text-brand-100 mt-1">Har kuni yangi so'yilgan mol, qo'y va tovuq go'shti</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/15 hover:bg-white/20 transition">
+                        <span class="text-3xl">🥛</span>
+                        <h4 class="font-bold mt-2">Tabiiy Sut & Tuxum</h4>
+                        <p class="text-xs text-brand-100 mt-1">Qaymoq, tvorog, pishloq, sariyog' va uy tuxumi</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/15 hover:bg-white/20 transition">
+                        <span class="text-3xl">🫓</span>
+                        <h4 class="font-bold mt-2">Issiq Non & Shirinlik</h4>
+                        <p class="text-xs text-brand-100 mt-1">Patir non, Toshkent noni, kruassan va tortlar</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         7. BUYURTMA BERISH UCHUN MA'LUMOTNOMA (FORMA + TELEGRAM INTEGRATSIYA)
+         ===================================================================== -->
+    <section id="buyurtma-formasi" class="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-on-scroll">
+        <div class="bg-white rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden">
+            <div class="grid lg:grid-cols-12">
+                <!-- Chap panel: Yo'riqnoma -->
+                <div class="lg:col-span-5 bg-slate-900 text-white p-7 sm:p-10 flex flex-col justify-between">
+                    <div class="space-y-5">
+                        <div class="inline-flex items-center gap-2 bg-brand-500/20 text-brand-300 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
+                            <i class="fa-solid fa-clipboard-list"></i> Rasmiy Buyurtma Ma'lumotnomasi
+                        </div>
+                        <h2 class="font-display font-extrabold text-2xl sm:text-3xl leading-tight">
+                            Buyurtma berish uchun ma'lumotnoma
+                        </h2>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Xarid qilmoqchi bo'lgan mahsulotlaringizni katalogdan savatga qo'shing yoki quyidagi maydonga yozing. Buyurtmangiz bir zumda operatorga yuboriladi.
+                        </p>
+
+                        <div class="space-y-4 pt-3 text-sm">
+                            <div class="flex items-start gap-3">
+                                <div class="w-9 h-9 rounded-xl bg-brand-600/30 text-brand-400 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-font"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-white">Ism va Familiya (Faqat harflar)</p>
+                                    <p class="text-slate-400 text-xs">Bu maydonga faqat harflar yoziladi. Sonlar va ortiqcha belgilar avtomatik bloklanadi.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="w-9 h-9 rounded-xl bg-brand-600/30 text-brand-400 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-white">Telefon raqami (+998 bilan)</p>
+                                    <p class="text-slate-400 text-xs">Raqam boshi <strong>+998</strong> bilan qulflangan va undan keyin faqat 9 ta raqam yoziladi.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="w-9 h-9 rounded-xl bg-brand-600/30 text-brand-400 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-cart-arrow-down"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-white">Xarid ro'yxati va Jami summa</p>
+                                    <p class="text-slate-400 text-xs">Savatchadagi barcha mahsulotlar nomi, miqdori va narxi avtomatik to'ldiriladi.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                        <span>Yetkazib berish: 30-45 daqiqa</span>
+                        <span class="text-emerald-400 font-semibold"><i class="fa-brands fa-telegram mr-1"></i> Jonli qabul</span>
+                    </div>
+                </div>
+
+                <!-- O'ng panel: Buyurtma Formasi -->
+                <div class="lg:col-span-7 p-7 sm:p-10">
+                    <form id="orderForm" novalidate class="space-y-5">
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <!-- 1. Ism va Familiya (FAQAT HARFLAR) -->
+                            <div>
+                                <label for="fullName" class="block text-sm font-bold text-slate-800 mb-1.5">
+                                    Ism va Familiya <span class="text-rose-500">*</span>
+                                </label>
+                                <div class="relative">
+                                    <i class="fa-regular fa-user absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                                    <input type="text" id="fullName" name="fullName" autocomplete="name"
+                                           placeholder="Masalan: Jasur Toshmatov"
+                                           class="w-full pl-11 pr-4 py-3.5 bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 rounded-2xl text-slate-900 font-medium outline-none transition">
+                                </div>
+                                <p id="nameHint" class="text-xs text-slate-500 mt-1.5 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-circle-info text-brand-500"></i>
+                                    <span>Faqat harflar yoziladi (raqamlar taqiqlangan).</span>
+                                </p>
+                            </div>
+
+                            <!-- 2. Telefon raqami (+998 bilan boshlanadi va FAQAT SONLAR) -->
+                            <div>
+                                <label for="phoneInput" class="block text-sm font-bold text-slate-800 mb-1.5">
+                                    Telefon raqamingiz <span class="text-rose-500">*</span>
+                                </label>
+                                <div class="relative">
+                                    <i class="fa-solid fa-phone absolute left-4 top-1/2 -translate-y-1/2 text-brand-600"></i>
+                                    <input type="tel" id="phoneInput" name="phone" value="+998 " maxlength="17"
+                                           placeholder="+998 90 123 45 67"
+                                           class="w-full pl-11 pr-4 py-3.5 bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 rounded-2xl text-slate-900 font-bold tracking-wide outline-none transition">
+                                </div>
+                                <p id="phoneHint" class="text-xs text-slate-500 mt-1.5 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-lock text-brand-500"></i>
+                                    <span>Boshi <strong>+998</strong> turadi, faqat sonlar yoziladi.</span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <!-- 3. Yetkazib berish manzili -->
+                            <div>
+                                <label for="addressInput" class="block text-sm font-bold text-slate-800 mb-1.5">
+                                    Yetkazib berish manzili <span class="text-rose-500">*</span>
+                                </label>
+                                <div class="relative">
+                                    <i class="fa-solid fa-location-dot absolute left-4 top-1/2 -translate-y-1/2 text-rose-500"></i>
+                                    <input type="text" id="addressInput" name="address"
+                                           placeholder="Tuman, mahalla, ko'cha, uy..."
+                                           class="w-full pl-11 pr-4 py-3.5 bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 rounded-2xl text-slate-900 font-medium outline-none transition">
+                                </div>
+                            </div>
+
+                            <!-- 4. To'lov turi -->
+                            <div>
+                                <label for="paymentMethod" class="block text-sm font-bold text-slate-800 mb-1.5">
+                                    To'lov turi
+                                </label>
+                                <div class="relative">
+                                    <i class="fa-solid fa-wallet absolute left-4 top-1/2 -translate-y-1/2 text-brand-600"></i>
+                                    <select id="paymentMethod" name="paymentMethod"
+                                            class="w-full pl-11 pr-4 py-3.5 bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 rounded-2xl text-slate-900 font-medium outline-none transition cursor-pointer">
+                                        <option value="Naqd pul (Qabul qilganda)">Naqd pul (Qabul qilganda)</option>
+                                        <option value="Click / Payme orqali">Click / Payme orqali</option>
+                                        <option value="Plastik karta (Terminal)">Plastik karta (Terminal)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 5. Qanday narsalarni xarid qilmoqchiligi -->
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <label for="orderItemsText" class="block text-sm font-bold text-slate-800">
+                                    Qanday narsalarni xarid qilmoqchisiz? <span class="text-rose-500">*</span>
+                                </label>
+                                <button type="button" onclick="syncCartToForm(true)" class="text-xs font-semibold text-brand-600 hover:text-brand-700 hover:underline">
+                                    <i class="fa-solid fa-rotate mr-1"></i> Savatchadan ko'chirish
+                                </button>
+                            </div>
+                            <textarea id="orderItemsText" name="orderItems" rows="4"
+                                      placeholder="Katalogdan mahsulotlarni savatga qo'shing yoki xarid qilmoqchi bo'lgan narsalaringizni shu yerga yozing (masalan: 2 kg qizil olma, 1 kg banan, 1 litr sut, 2 ta issiq patir non)..."
+                                      class="w-full p-4 bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 rounded-2xl text-slate-900 text-sm leading-relaxed outline-none transition"></textarea>
+                            
+                            <!-- Jami summa ko'rsatkichi -->
+                            <div class="mt-3 bg-brand-50 border border-brand-200/80 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-sm font-semibold text-brand-900">Savatchadagi mahsulotlar jami summasi:</span>
+                                <span id="formTotalSum" class="font-display font-extrabold text-lg text-brand-700">0 so'm</span>
+                            </div>
+                        </div>
+
+                        <!-- Xatolik xabari -->
+                        <div id="formErrorBox" class="hidden bg-rose-50 border border-rose-200 text-rose-700 px-4 py-3 rounded-2xl text-sm font-medium flex items-center gap-2.5">
+                            <i class="fa-solid fa-triangle-exclamation text-rose-500 text-base"></i>
+                            <span id="formErrorText">Iltimos, barcha maydonlarni to'g'ri to'ldiring.</span>
+                        </div>
+
+                        <!-- Yuborish tugmasi -->
+                        <button type="submit" id="submitOrderBtn" 
+                                class="w-full bg-gradient-to-r from-brand-600 to-emerald-600 hover:from-brand-700 hover:to-emerald-700 text-white font-display font-bold text-base sm:text-lg py-4 rounded-2xl shadow-lg shadow-brand-600/25 hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center justify-center gap-2.5 disabled:opacity-70 disabled:cursor-not-allowed">
+                            <i id="submitBtnIcon" class="fa-solid fa-paper-plane"></i>
+                            <span id="submitBtnText">Buyurtmani tasdiqlash va yuborish</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         8. FOOTER (PASTKI QISM)
+         ===================================================================== -->
+    <footer class="bg-slate-900 text-slate-300 pt-12 pb-8 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-slate-800">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-4">
+                        <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center">
+                            <i class="fa-solid fa-basket-shopping"></i>
+                        </div>
+                        <span class="font-display font-extrabold text-xl text-white">Baraka<span class="text-brand-500">Market</span></span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        O'zbekiston bo'ylab eng sarxil mevalar, sabzavotlar, halol go'sht va kundalik oziq-ovqat mahsulotlarini tezkor yetkazib berish xizmati.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-white mb-4">Bo'limlar</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><button type="button" onclick="selectCategory('Mevalar')" class="hover:text-brand-400 transition">Sarxil Mevalar (10 xil)</button></li>
+                        <li><button type="button" onclick="selectCategory('Sabzavotlar')" class="hover:text-brand-400 transition">Yangi Sabzavotlar</button></li>
+                        <li><button type="button" onclick="selectCategory('Sut va Tuxum')" class="hover:text-brand-400 transition">Sut mahsulotlari va Tuxum</button></li>
+                        <li><button type="button" onclick="selectCategory('Go\'sht va Parranda')" class="hover:text-brand-400 transition">Halol Go'sht va Parranda</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-white mb-4">Tezkor havolalar</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><a href="#bosh-sahifa" class="hover:text-brand-400 transition">Bosh sahifa</a></li>
+                        <li><a href="#mahsulotlar" class="hover:text-brand-400 transition">Barcha mahsulotlar</a></li>
+                        <li><a href="#aksiyalar" class="hover:text-brand-400 transition">Chegirmalar va Aksiyalar</a></li>
+                        <li><a href="#buyurtma-formasi" class="hover:text-brand-400 transition">Buyurtma berish</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-white mb-4">Aloqa markazi</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><i class="fa-solid fa-phone text-brand-500 mr-2"></i> +998 (71) 200-00-00</li>
+                        <li><i class="fa-solid fa-location-dot text-brand-500 mr-2"></i> Toshkent shahri, barcha tumanlar</li>
+                        <li><i class="fa-solid fa-clock text-brand-500 mr-2"></i> Har kuni 08:00 dan 23:00 gacha</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; 2025 Baraka Market. Barcha huquqlar himoyalangan.</p>
+                <div class="flex items-center gap-4">
+                    <button type="button" onclick="downloadSiteHtml()" class="text-slate-400 hover:text-brand-400 transition text-xs font-semibold">
+                        <i class="fa-solid fa-download mr-1"></i> HTML kodni yuklab olish
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         9. YON SAVATCHA (SLIDE-OVER CART DRAWER)
+         ===================================================================== -->
+    <div id="cartOverlay" onclick="toggleCart(false)" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+    <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-cart-shopping text-brand-600 text-xl"></i>
+                <h3 class="font-display font-bold text-lg text-slate-900">Sizning savatchangiz</h3>
+            </div>
+            <button type="button" onclick="toggleCart(false)" class="w-9 h-9 rounded-xl bg-white border border-slate-200 hover:bg-rose-50 hover:text-rose-600 flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Bepul yetkazib berish progress bar -->
+        <div class="px-5 py-3 bg-brand-50/80 border-b border-brand-100">
+            <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+                <span id="freeDeliveryText" class="text-brand-800">Bepul yetkazishgacha: 150 000 so'm qoldi</span>
+                <span id="freeDeliveryPercent" class="text-brand-600">0%</span>
+            </div>
+            <div class="w-full h-2 bg-brand-200/70 rounded-full overflow-hidden">
+                <div id="freeDeliveryBar" class="h-full bg-brand-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Savatcha mahsulotlari -->
+        <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3.5">
+            <!-- JS orqali to'ldiriladi -->
+        </div>
+
+        <!-- Savatcha pastki hisob-kitob -->
+        <div class="p-5 border-t border-slate-200 bg-slate-50 space-y-4">
+            <div class="space-y-1.5 text-sm">
+                <div class="flex justify-between text-slate-500">
+                    <span>Yetkazib berish:</span>
+                    <span id="cartDeliveryFee" class="font-semibold text-brand-600">Bepul</span>
+                </div>
+                <div class="flex justify-between text-base font-extrabold text-slate-900 pt-1">
+                    <span>Jami to'lov:</span>
+                    <span id="cartDrawerTotal" class="text-brand-700 font-display text-xl">0 so'm</span>
+                </div>
+            </div>
+
+            <button type="button" onclick="proceedToOrderForm()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3.5 rounded-2xl shadow-lg shadow-brand-600/20 transition flex items-center justify-center gap-2">
+                <span>Buyurtma ma'lumotnomasiga o'tish</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- =====================================================================
+         10. BUYURTMA TASDIQLANGANLIK CHEKI (RECEIPT MODAL)
+         ===================================================================== -->
+    <div id="receiptModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-100 animate-fade-up">
+            <div class="text-center">
+                <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto mb-4">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <span class="bg-brand-50 text-brand-700 text-xs font-bold px-3 py-1 rounded-full">Buyurtma #<span id="receiptOrderId">8492</span></span>
+                <h3 class="font-display font-extrabold text-2xl text-slate-900 mt-2">Buyurtmangiz qabul qilindi!</h3>
+                <p class="text-slate-500 text-sm mt-1">Ma'lumotlar operatorga yuborildi. Tez orada bog'lanamiz.</p>
+            </div>
+
+            <div class="mt-6 bg-slate-50 rounded-2xl p-4 space-y-2.5 text-sm border border-slate-200/70">
+                <div class="flex justify-between">
+                    <span class="text-slate-500">Mijoz:</span>
+                    <span id="receiptName" class="font-bold text-slate-900">-</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-500">Telefon:</span>
+                    <span id="receiptPhone" class="font-bold text-brand-700">-</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-500">Manzil:</span>
+                    <span id="receiptAddress" class="font-semibold text-slate-800 text-right max-w-[230px]">-</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-500">To'lov turi:</span>
+                    <span id="receiptPayment" class="font-semibold text-slate-800">-</span>
+                </div>
+                <div class="pt-2 border-t border-slate-200">
+                    <span class="text-slate-500 block mb-1">Xarid ro'yxati:</span>
+                    <p id="receiptItems" class="text-xs text-slate-700 bg-white p-2.5 rounded-xl border border-slate-200/60 whitespace-pre-line max-h-28 overflow-y-auto"></p>
+                </div>
+                <div class="flex justify-between pt-2 border-t border-slate-200 text-base font-extrabold">
+                    <span>Umumiy summa:</span>
+                    <span id="receiptTotal" class="text-brand-600">0 so'm</span>
+                </div>
+            </div>
+
+            <button type="button" onclick="closeReceiptModal()" class="mt-6 w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 rounded-2xl transition">
+                Yopish va xaridni davom ettirish
+            </button>
+        </div>
+    </div>
+
+    <!-- TOAST BILDIRISHNOMA KONTEYNERI -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 pointer-events-none"></div>
+
+    <!-- =====================================================================
+         11. JAVASCRIPT MANTIQI (KATALOG, SAVATCHA, VALIDATSIYA, TELEGRAM BOT)
+         ===================================================================== -->
+    <script>
+        // 0. TELEGRAM BOT SOZLAMALARI
+        const TELEGRAM_BOT_TOKEN = "9274567531:AAGF5hKLauI7M_Bxg-QN0cn1Lw0eAM5qUOU";
+        const TELEGRAM_CHAT_ID = "-1005855284171";
+
+        // 1. KATEGORIYALAR RO'YXATI
+        const categories = [
+            { id: 'Barchasi', name: 'Barchasi', icon: '🛒', count: 35 },
+            { id: 'Mevalar', name: 'Mevalar', icon: '🍎', count: 10 },
+            { id: 'Sabzavotlar', name: 'Sabzavotlar', icon: '🍅', count: 6 },
+            { id: 'Sut va Tuxum', name: 'Sut va Tuxum', icon: '🥛', count: 6 },
+            { id: 'Non va Qandolat', name: 'Non & Qandolat', icon: '🥖', count: 4 },
+            { id: "Go'sht va Parranda", name: "Halol Go'sht", icon: '🥩', count: 3 },
+            { id: 'Ichimlik va Don', name: 'Don & Ichimlik', icon: '🌾', count: 6 }
+        ];
+
+        // 2. BARCHA MEVALAR VA OZIQ-OVQAT MAHSULOTLARI (35 XIL, ANIQ NARXLAR BILAN)
+        const products = [
+            // --- MEVALAR (10 XIL) ---
+            {
+                id: 1,
+                name: "Qizil olma (Farg'ona)",
+                category: "Mevalar",
+                price: 18000,
+                oldPrice: 21000,
+                unit: "1 kg",
+                badge: "Yangi hosil",
+                emoji: "🍎",
+                image: "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 2,
+                name: "Banan (Ekvador)",
+                category: "Mevalar",
+                price: 24000,
+                oldPrice: null,
+                unit: "1 kg",
+                badge: "Ommabop",
+                emoji: "🍌",
+                image: "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 3,
+                name: "Apelsin (Shirin)",
+                category: "Mevalar",
+                price: 26000,
+                oldPrice: 30000,
+                unit: "1 kg",
+                badge: "Vitamin C",
+                emoji: "🍊",
+                image: "https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 4,
+                name: "Qulupnay (Sarxil)",
+                category: "Mevalar",
+                price: 35000,
+                oldPrice: 42000,
+                unit: "1 kg",
+                badge: "Xit savdo",
+                emoji: "🍓",
+                image: "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 5,
+                name: "Uzum (Qora kishmish)",
+                category: "Mevalar",
+                price: 22000,
+                oldPrice: null,
+                unit: "1 kg",
+                badge: "Danaksiz",
+                emoji: "🍇",
+                image: "https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 6,
+                name: "Anor (Quva anori)",
+                category: "Mevalar",
+                price: 28000,
+                oldPrice: 33000,
+                unit: "1 kg",
+                badge: "Qip-qizil",
+                emoji: "🍎",
+                image: "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 7,
+                name: "Mandarin (Sersuv)",
+                category: "Mevalar",
+                price: 23000,
+                oldPrice: null,
+                unit: "1 kg",
+                badge: "Shirin",
+                emoji: "🍊",
+                image: "https://images.unsplash.com/photo-1611080626919-7cf5a9dbab5b?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 8,
+                name: "Shaftoli (Bog' mevasi)",
+                category: "Mevalar",
+                price: 25000,
+                oldPrice: 29000,
+                unit: "1 kg",
+                badge: "Xushbo'y",
+                emoji: "🍑",
+                image: "https://images.unsplash.com/photo-1629828874514-c1e5103f2150?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 9,
+                name: "Kivi (Saralangan)",
+                category: "Mevalar",
+                price: 32000,
+                oldPrice: null,
+                unit: "1 kg",
+                badge: "Foydali",
+                emoji: "🥝",
+                image: "https://images.unsplash.com/photo-1585059895524-72359e06133a?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 10,
+                name: "Limon (Toshkent limoni)",
+                category: "Mevalar",
+                price: 29000,
+                oldPrice: null,
+                unit: "1 kg",
+                badge: "Yupqa po'st",
+                emoji: "🍋",
+                image: "https://images.unsplash.com/photo-1590502593747-42a996133562?auto=format&fit=crop&w=600&q=80"
+            },
+
+            // --- SABZAVOTLAR (6 XIL) ---
+            {
+                id: 11,
+                name: "Pomidor (Pushti)",
+                category: "Sabzavotlar",
+                price: 19000,
+                oldPrice: 23000,
+                unit: "1 kg",
+                badge: "Sarxil",
+                emoji: "🍅",
+                image: "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 12,
+                name: "Bodring (Yangi)",
+                category: "Sabzavotlar",
+                price: 14000,
+                oldPrice: null,
+                unit: "1 kg",
+                badge: "Qarsildoq",
+                emoji: "🥒",
+                image: "https://images.unsplash.com/photo-1449300079323-02e209d9d3a6?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 13,
+                name: "Kartoshka (Sariq)",
+                category: "Sabzavotlar",
+                price: 6500,
+                oldPrice: 8000,
+                unit: "1 kg",
+                badge: "Arzon narx",
+                emoji: "🥔",
+                image: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 14,
+                name: "Sabzi (Sariq, oshbop)",
+                category: "Sabzavotlar",
+                price: 5500,
+                oldPrice: null,
+                unit: "1 kg",
+                badge: "Yangi",
+                emoji: "🥕",
+                image: "https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 15,
+                name: "Piyoz (Saralangan)",
+                category: "Sabzavotlar",
+                price: 4500,
+                oldPrice: null,
+                unit: "1 kg",
+                badge: "Har kunlik",
+                emoji: "🧅",
+                image: "https://images.unsplash.com/photo-1508747703725-719777637510?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 16,
+                name: "Bulg'or qalampiri",
+                category: "Sabzavotlar",
+                price: 16000,
+                oldPrice: 19000,
+                unit: "1 kg",
+                badge: "Rang-barang",
+                emoji: "🫑",
+                image: "https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?auto=format&fit=crop&w=600&q=80"
+            },
+
+            // --- SUT VA TUXUM (6 XIL) ---
+            {
+                id: 17,
+                name: "Tabiiy sut (1L)",
+                category: "Sut va Tuxum",
+                price: 12000,
+                oldPrice: null,
+                unit: "1 litr",
+                badge: "Bugungi",
+                emoji: "🥛",
+                image: "https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 18,
+                name: "Qaymoq (400g)",
+                category: "Sut va Tuxum",
+                price: 18500,
+                oldPrice: 22000,
+                unit: "400 gr",
+                badge: "Quyuq",
+                emoji: "🥣",
+                image: "https://images.unsplash.com/photo-1628088062854-d1870b4553da?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 19,
+                name: "Tvorog (500g)",
+                category: "Sut va Tuxum",
+                price: 21000,
+                oldPrice: null,
+                unit: "500 gr",
+                badge: "Tabiiy",
+                emoji: "🍚",
+                image: "https://images.unsplash.com/photo-1559561853-08451507cbe7?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 20,
+                name: "Pishloq (Golland, 300g)",
+                category: "Sut va Tuxum",
+                price: 34000,
+                oldPrice: 38000,
+                unit: "300 gr",
+                badge: "Sifatli",
+                emoji: "🧀",
+                image: "https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 21,
+                name: "Sariyog' (200g)",
+                category: "Sut va Tuxum",
+                price: 24000,
+                oldPrice: null,
+                unit: "200 gr",
+                badge: "82.5%",
+                emoji: "🧈",
+                image: "https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 22,
+                name: "Uy tuxumi (10 dona)",
+                category: "Sut va Tuxum",
+                price: 16000,
+                oldPrice: null,
+                unit: "10 dona",
+                badge: "Yangi",
+                emoji: "🥚",
+                image: "https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=600&q=80"
+            },
+
+            // --- NON VA QANDOLAT (4 XIL) ---
+            {
+                id: 23,
+                name: "Issiq patir non",
+                category: "Non va Qandolat",
+                price: 6000,
+                oldPrice: null,
+                unit: "1 dona",
+                badge: "Issiqina",
+                emoji: "🫓",
+                image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 24,
+                name: "Toshkent noni",
+                category: "Non va Qandolat",
+                price: 4500,
+                oldPrice: null,
+                unit: "1 dona",
+                badge: "Tandir",
+                emoji: "🍞",
+                image: "https://images.unsplash.com/photo-1549931319-a545dcf3bc73?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 25,
+                name: "Kruassan (Shokoladli)",
+                category: "Non va Qandolat",
+                price: 14000,
+                oldPrice: 17000,
+                unit: "1 dona",
+                badge: "Yumshoq",
+                emoji: "🥐",
+                image: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 26,
+                name: "Asalli tort (Bo'lak)",
+                category: "Non va Qandolat",
+                price: 22000,
+                oldPrice: null,
+                unit: "1 bo'lak",
+                badge: "Shirinlik",
+                emoji: "🍰",
+                image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80"
+            },
+
+            // --- GO'SHT VA PARRANDA (3 XIL) ---
+            {
+                id: 27,
+                name: "Mol go'shti (Lahm, 1kg)",
+                category: "Go'sht va Parranda",
+                price: 98000,
+                oldPrice: 105000,
+                unit: "1 kg",
+                badge: "100% Halol",
+                emoji: "🥩",
+                image: "https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 28,
+                name: "Qo'y go'shti (1kg)",
+                category: "Go'sht va Parranda",
+                price: 105000,
+                oldPrice: null,
+                unit: "1 kg",
+                badge: "100% Halol",
+                emoji: "🍖",
+                image: "https://images.unsplash.com/photo-1603048297172-c92544798d5a?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 29,
+                name: "Tovuq filesi (1kg)",
+                category: "Go'sht va Parranda",
+                price: 46000,
+                oldPrice: 51000,
+                unit: "1 kg",
+                badge: "Parhezbop",
+                emoji: "🍗",
+                image: "https://images.unsplash.com/photo-1604503468506-a8da13d82791?auto=format&fit=crop&w=600&q=80"
+            },
+
+            // --- OZIQ-OVQAT, DON VA ICHIMLIKLAR (6 XIL) ---
+            {
+                id: 30,
+                name: "Kungaboqar yog'i (1L)",
+                category: "Ichimlik va Don",
+                price: 19500,
+                oldPrice: 22000,
+                unit: "1 litr",
+                badge: "Hidsiz",
+                emoji: "🌻",
+                image: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 31,
+                name: "Devzira guruch (1kg)",
+                category: "Ichimlik va Don",
+                price: 26000,
+                oldPrice: 30000,
+                unit: "1 kg",
+                badge: "Osh uchun",
+                emoji: "🍚",
+                image: "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 32,
+                name: "Shakar (1kg)",
+                category: "Ichimlik va Don",
+                price: 14500,
+                oldPrice: null,
+                unit: "1 kg",
+                badge: "Oq shakar",
+                emoji: "🧂",
+                image: "https://images.unsplash.com/photo-1581441363689-1f3c3c414635?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 33,
+                name: "Tabiiy olma sharbati (1L)",
+                category: "Ichimlik va Don",
+                price: 15000,
+                oldPrice: null,
+                unit: "1 litr",
+                badge: "100% Sharbat",
+                emoji: "🧃",
+                image: "https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 34,
+                name: "Ko'k choy (95g)",
+                category: "Ichimlik va Don",
+                price: 12500,
+                oldPrice: null,
+                unit: "95 gr",
+                badge: "Xushbo'y",
+                emoji: "🍵",
+                image: "https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 35,
+                name: "Mineral suv (1.5L)",
+                category: "Ichimlik va Don",
+                price: 4000,
+                oldPrice: null,
+                unit: "1.5 litr",
+                badge: "Toza suv",
+                emoji: "💧",
+                image: "https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=600&q=80"
+            }
+        ];
+
+        // 3. HOLAT (STATE)
+        let selectedCategory = 'Barchasi';
+        let searchQuery = '';
+        let cart = {}; // { productId: quantity }
+
+        // Narxni chiroyli formatlash: 18000 -> "18 000 so'm"
+        function formatPrice(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
+        }
+
+        // 4. KATEGORIYALARNI CHIZISH
+        function renderCategories() {
+            const container = document.getElementById('categoryButtons');
+            container.innerHTML = categories.map(cat => {
+                const isActive = selectedCategory === cat.id;
+                return `
+                    <button type="button" onclick="selectCategory('${cat.id.replace("'", "\\'")}')"
+                            class="group p-3.5 sm:p-4 rounded-2xl border text-left transition-all duration-300 flex flex-col justify-between ${
+                                isActive 
+                                ? 'bg-brand-600 border-brand-600 text-white shadow-lg shadow-brand-600/25 -translate-y-1' 
+                                : 'bg-white border-slate-200/80 text-slate-800 hover:border-brand-400 hover:shadow-md hover:-translate-y-1'
+                            }">
+                        <span class="text-2xl sm:text-3xl mb-2 block group-hover:scale-110 transition-transform">${cat.icon}</span>
+                        <div>
+                            <p class="font-display font-bold text-xs sm:text-sm leading-snug">${cat.name}</p>
+                            <span class="text-[11px] ${isActive ? 'text-brand-100' : 'text-slate-400'}">${cat.count} xil</span>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectCategory(catId) {
+            selectedCategory = catId;
+            renderCategories();
+            renderProducts();
+            document.getElementById('mahsulotlar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // 5. MAHSULOTLARNI FILTRLASH VA CHIZISH
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            const emptyState = document.getElementById('emptySearchState');
+            const sortValue = document.getElementById('sortSelect').value;
+
+            let filtered = products.filter(p => {
+                const matchCategory = selectedCategory === 'Barchasi' || p.category === selectedCategory;
+                const matchSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                    p.category.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchCategory && matchSearch;
+            });
+
+            if (sortValue === 'price-asc') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (sortValue === 'price-desc') {
+                filtered.sort((a, b) => b.price - a.price);
+            } else if (sortValue === 'name') {
+                filtered.sort((a, b) => a.name.localeCompare(b.name));
+            }
+
+            const titleEl = document.getElementById('currentCategoryTitle');
+            const countEl = document.getElementById('productCountText');
+            titleEl.textContent = selectedCategory === 'Barchasi' ? "Barcha iste'mol mahsulotlari" : selectedCategory;
+            countEl.textContent = `Ko'rsatilmoqda: ${filtered.length} xil mahsulot`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(product => {
+                const qty = cart[product.id] || 0;
+                return `
+                    <article class="product-card bg-white rounded-3xl border border-slate-200/80 overflow-hidden flex flex-col justify-between">
+                        <div>
+                            <!-- Rasm konteyneri -->
+                            <div class="relative h-48 sm:h-52 bg-slate-100 overflow-hidden">
+                                <img src="${product.image}" 
+                                     alt="${product.name}"
+                                     loading="lazy"
+                                     onerror="this.src='https://placehold.co/600x450/ecfdf5/047857?text=${encodeURIComponent(product.emoji + ' ' + product.name)}'"
+                                     class="product-img w-full h-full object-cover">
+                                
+                                <!-- Badge -->
+                                <span class="absolute top-3 left-3 bg-white/95 backdrop-blur-xs text-slate-800 text-[11px] font-bold px-2.5 py-1 rounded-full shadow-xs">
+                                    ${product.badge}
+                                </span>
+
+                                <!-- O'lchov birligi -->
+                                <span class="absolute bottom-3 right-3 bg-slate-900/75 backdrop-blur-xs text-white text-xs font-semibold px-2.5 py-1 rounded-lg">
+                                    ${product.unit}
+                                </span>
+                            </div>
+
+                            <!-- Ma'lumotlar -->
+                            <div class="p-4 sm:p-5 pb-2">
+                                <span class="text-[11px] font-semibold uppercase tracking-wider text-brand-600">${product.category}</span>
+                                <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 mt-1 line-clamp-1" title="${product.name}">
+                                    ${product.name}
+                                </h3>
+                            </div>
+                        </div>
+
+                        <!-- Narx va Savatga qo'shish tugmasi -->
+                        <div class="p-4 sm:p-5 pt-2 flex items-center justify-between gap-2">
+                            <div>
+                                ${product.oldPrice ? `<span class="text-xs text-slate-400 line-through block">${formatPrice(product.oldPrice)}</span>` : ''}
+                                <span class="font-display font-extrabold text-base sm:text-lg text-slate-900">${formatPrice(product.price)}</span>
+                            </div>
+
+                            ${qty === 0 ? `
+                                <button type="button" onclick="updateCart(${product.id}, 1)" 
+                                        class="bg-brand-50 hover:bg-brand-600 text-brand-700 hover:text-white font-semibold px-4 py-2.5 rounded-xl text-sm transition-all duration-200 flex items-center gap-1.5 shadow-xs active:scale-95">
+                                    <i class="fa-solid fa-plus"></i>
+                                    <span>Savatga</span>
+                                </button>
+                            ` : `
+                                <div class="flex items-center bg-brand-600 text-white rounded-xl overflow-hidden shadow-md">
+                                    <button type="button" onclick="updateCart(${product.id}, -1)" class="px-3 py-2 hover:bg-brand-700 transition font-bold">−</button>
+                                    <span class="px-2.5 font-bold text-sm">${qty}</span>
+                                    <button type="button" onclick="updateCart(${product.id}, 1)" class="px-3 py-2 hover:bg-brand-700 transition font-bold">+</button>
+                                </div>
+                            `}
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function resetFilters() {
+            selectedCategory = 'Barchasi';
+            searchQuery = '';
+            document.getElementById('desktopSearch').value = '';
+            document.getElementById('mobileSearch').value = '';
+            renderCategories();
+            renderProducts();
+        }
+
+        // 6. SAVATCHA (CART) BOSHQARUVI
+        function updateCart(productId, delta) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const currentQty = cart[productId] || 0;
+            const newQty = currentQty + delta;
+
+            if (newQty <= 0) {
+                delete cart[productId];
+                showToast(`"${product.name}" savatchadan olib tashlandi`, 'info');
+            } else {
+                cart[productId] = newQty;
+                if (delta > 0 && currentQty === 0) {
+                    showToast(`"${product.name}" savatchaga qo'shildi!`, 'success');
+                }
+            }
+
+            renderProducts();
+            renderCartUI();
+            syncCartToForm(false);
+        }
+
+        function addBundleToCart() {
+            // Oilaviy ro'zg'or to'plami: Devzira guruch (31), Yog' (30), Shakar (32), Mol go'shti (27), Sabzi (14), Olma (1)
+            [31, 30, 32, 27, 14, 1].forEach(id => {
+                cart[id] = (cart[id] || 0) + 1;
+            });
+            renderProducts();
+            renderCartUI();
+            syncCartToForm(true);
+            showToast("Oilaviy ro'zg'or to'plami savatchaga qo'shildi!", 'success');
+            toggleCart(true);
+        }
+
+        function getCartSummary() {
+            let totalCount = 0;
+            let totalPrice = 0;
+            const itemsList = [];
+
+            for (const [idStr, qty] of Object.entries(cart)) {
+                const product = products.find(p => p.id === Number(idStr));
+                if (product && qty > 0) {
+                    totalCount += qty;
+                    const subTotal = product.price * qty;
+                    totalPrice += subTotal;
+                    itemsList.push({ product, qty, subTotal });
+                }
+            }
+            return { totalCount, totalPrice, itemsList };
+        }
+
+        function renderCartUI() {
+            const { totalCount, totalPrice, itemsList } = getCartSummary();
+
+            document.getElementById('navCartCount').textContent = totalCount;
+            document.getElementById('formTotalSum').textContent = formatPrice(totalPrice);
+            document.getElementById('cartDrawerTotal').textContent = formatPrice(totalPrice);
+
+            // Bepul yetkazish progress bari (150 000 so'm)
+            const freeThreshold = 150000;
+            const percent = Math.min(100, Math.round((totalPrice / freeThreshold) * 100));
+            document.getElementById('freeDeliveryBar').style.width = `${percent}%`;
+            document.getElementById('freeDeliveryPercent').textContent = `${percent}%`;
+
+            const freeTextEl = document.getElementById('freeDeliveryText');
+            const deliveryEl = document.getElementById('cartDeliveryFee');
+
+            if (totalPrice >= freeThreshold) {
+                freeTextEl.textContent = "Tabriklaymiz! Yetkazib berish BEPUL 🎉";
+                deliveryEl.textContent = "Bepul";
+                deliveryEl.className = "font-bold text-brand-600";
+            } else if (totalPrice === 0) {
+                freeTextEl.textContent = "150 000 so'mdan oshsa yetkazish BEPUL";
+                deliveryEl.textContent = "Bepul (150 mingdan)";
+                deliveryEl.className = "font-medium text-slate-500 text-xs";
+            } else {
+                const diff = freeThreshold - totalPrice;
+                freeTextEl.textContent = `Bepul yetkazishgacha: ${formatPrice(diff)}`;
+                deliveryEl.textContent = "15 000 so'm";
+                deliveryEl.className = "font-semibold text-slate-700";
+            }
+
+            const container = document.getElementById('cartItemsContainer');
+            if (itemsList.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-14">
+                        <div class="w-20 h-20 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center text-3xl mx-auto mb-4">
+                            <i class="fa-solid fa-basket-shopping"></i>
+                        </div>
+                        <h4 class="font-display font-bold text-slate-800 text-lg">Savatchangiz bo'sh</h4>
+                        <p class="text-slate-500 text-sm mt-1">Katalogdan meva yoki oziq-ovqatlarni tanlang.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = itemsList.map(({ product, qty, subTotal }) => `
+                <div class="flex items-center gap-3.5 bg-slate-50 p-3 rounded-2xl border border-slate-200/70">
+                    <img src="${product.image}" alt="${product.name}" 
+                         onerror="this.src='https://placehold.co/100x100/ecfdf5/047857?text=${encodeURIComponent(product.emoji)}'"
+                         class="w-16 h-16 rounded-xl object-cover shrink-0 bg-white">
+                    <div class="flex-1 min-w-0">
+                        <h5 class="font-bold text-sm text-slate-900 truncate">${product.name}</h5>
+                        <p class="text-xs text-slate-500">${formatPrice(product.price)} / ${product.unit}</p>
+                        <p class="font-extrabold text-sm text-brand-700 mt-1">${formatPrice(subTotal)}</p>
+                    </div>
+                    <div class="flex items-center bg-white border border-slate-200 rounded-xl overflow-hidden">
+                        <button type="button" onclick="updateCart(${product.id}, -1)" class="px-2.5 py-1.5 hover:bg-slate-100 text-slate-700 font-bold">−</button>
+                        <span class="px-2 text-xs font-bold">${qty}</span>
+                        <button type="button" onclick="updateCart(${product.id}, 1)" class="px-2.5 py-1.5 hover:bg-slate-100 text-brand-600 font-bold">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function syncCartToForm(forceNotify) {
+            const { itemsList } = getCartSummary();
+            const textarea = document.getElementById('orderItemsText');
+
+            if (itemsList.length > 0) {
+                const lines = itemsList.map((item, idx) => 
+                    `${idx + 1}. ${item.product.name} (${item.product.unit}) — ${item.qty} ta = ${formatPrice(item.subTotal)}`
+                );
+                textarea.value = lines.join('\n');
+                if (forceNotify) showToast("Savatcha ro'yxati formaga ko'chirildi", 'success');
+            } else {
+                if (forceNotify) showToast("Savatchangizda hozircha mahsulot yo'q", 'info');
+            }
+        }
+
+        function toggleCart(open) {
+            const overlay = document.getElementById('cartOverlay');
+            const drawer = document.getElementById('cartDrawer');
+            if (open) {
+                overlay.classList.remove('hidden');
+                setTimeout(() => drawer.classList.remove('translate-x-full'), 10);
+            } else {
+                drawer.classList.add('translate-x-full');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            }
+        }
+
+        function proceedToOrderForm() {
+            toggleCart(false);
+            syncCartToForm(false);
+            document.getElementById('buyurtma-formasi').scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => document.getElementById('fullName').focus(), 450);
+        }
+
+        // 7. MOBIL MENYU VA QIDIRUV HODISALARI
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const icon = document.getElementById('mobileMenuIcon');
+            menu.classList.toggle('hidden');
+            if (menu.classList.contains('hidden')) {
+                icon.classList.replace('fa-xmark', 'fa-bars');
+            } else {
+                icon.classList.replace('fa-bars', 'fa-xmark');
+            }
+        }
+
+        document.getElementById('desktopSearch').addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            renderProducts();
+        });
+
+        document.getElementById('mobileSearch').addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            renderProducts();
+        });
+
+        // 8. QAT'IY INPUT VALIDATSIYASI (ISM FAQAT HARFLAR, TELEFON +998 VA FAQAT RAQAMLAR)
+        const fullNameInput = document.getElementById('fullName');
+        const nameHint = document.getElementById('nameHint');
+
+        fullNameInput.addEventListener('input', function () {
+            const original = this.value;
+            // Faqat lotin/kirill harflar, bo'sh joy va tutuq belgilari (O'tkir, G'ani)
+            const cleaned = original.replace(/[^a-zA-Zа-яА-ЯёЁўқғҳЎҚҒҲ\s'‘’`-]/g, '');
+            if (original !== cleaned) {
+                this.value = cleaned;
+                nameHint.innerHTML = `<i class="fa-solid fa-ban text-rose-500"></i> <span class="text-rose-600 font-semibold">Ism kiritish joyiga faqat harflar yoziladi!</span>`;
+                this.classList.add('border-rose-400', 'input-shake');
+                setTimeout(() => this.classList.remove('input-shake'), 300);
+            } else {
+                nameHint.innerHTML = `<i class="fa-solid fa-circle-info text-brand-500"></i> <span>Faqat harflar yoziladi (raqamlar taqiqlangan).</span>`;
+                this.classList.remove('border-rose-400');
+            }
+        });
+
+        const phoneInput = document.getElementById('phoneInput');
+        const phoneHint = document.getElementById('phoneHint');
+
+        function formatUzbekPhone(rawValue) {
+            const digitsOnly = rawValue.replace(/\D/g, '');
+            let localDigits = digitsOnly.startsWith('998') ? digitsOnly.slice(3) : digitsOnly;
+            localDigits = localDigits.slice(0, 9);
+
+            let formatted = '+998 ';
+            if (localDigits.length > 0) formatted += localDigits.slice(0, 2);
+            if (localDigits.length > 2) formatted += ' ' + localDigits.slice(2, 5);
+            if (localDigits.length > 5) formatted += ' ' + localDigits.slice(5, 7);
+            if (localDigits.length > 7) formatted += ' ' + localDigits.slice(7, 9);
+            return formatted;
+        }
+
+        phoneInput.addEventListener('keydown', function (e) {
+            const cursorPos = this.selectionStart;
+            if ((e.key === 'Backspace' || e.key === 'Delete') && cursorPos <= 5 && this.selectionEnd <= 5) {
+                e.preventDefault();
+            }
+        });
+
+        phoneInput.addEventListener('input', function () {
+            const raw = this.value;
+            const afterPrefix = raw.startsWith('+998') ? raw.slice(4) : raw;
+            if (/[^0-9\s]/.test(afterPrefix)) {
+                phoneHint.innerHTML = `<i class="fa-solid fa-ban text-rose-500"></i> <span class="text-rose-600 font-semibold">Telefon raqamiga faqat sonlar yoziladi!</span>`;
+                this.classList.add('border-rose-400', 'input-shake');
+                setTimeout(() => this.classList.remove('input-shake'), 300);
+            } else {
+                phoneHint.innerHTML = `<i class="fa-solid fa-lock text-brand-500"></i> <span>Boshi <strong>+998</strong> turadi, faqat sonlar yoziladi.</span>`;
+                this.classList.remove('border-rose-400');
+            }
+            this.value = formatUzbekPhone(raw);
+        });
+
+        phoneInput.addEventListener('focus', function () {
+            if (!this.value.startsWith('+998 ')) {
+                this.value = '+998 ';
+            }
+            setTimeout(() => {
+                if (this.selectionStart < 5) {
+                    this.setSelectionRange(this.value.length, this.value.length);
+                }
+            }, 0);
+        });
+
+        // 9. TELEGRAM BOTGA BUYURTMA YUBORISH FUNKSIYASI
+        function escapeHtml(text) {
+            return String(text)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;");
+        }
+
+        async function sendOrderToTelegram(orderData) {
+            const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+            const message = [
+                `🛒 <b>BARAKA MARKET — YANGI BUYURTMA #${orderData.orderId}</b>`,
+                `━━━━━━━━━━━━━━━━━━━━`,
+                `👤 <b>Mijoz:</b> ${escapeHtml(orderData.fullName)}`,
+                `📞 <b>Telefon:</b> <code>${escapeHtml(orderData.phone)}</code>`,
+                `📍 <b>Manzil:</b> ${escapeHtml(orderData.address)}`,
+                `💳 <b>To'lov turi:</b> ${escapeHtml(orderData.payment)}`,
+                ``,
+                `📦 <b>Xarid ro'yxati:</b>`,
+                `<i>${escapeHtml(orderData.items)}</i>`,
+                ``,
+                `💰 <b>Jami summa:</b> <b>${escapeHtml(orderData.total)}</b>`,
+                `🕒 <b>Vaqt:</b> ${new Date().toLocaleString('uz-UZ')}`
+            ].join('\n');
+
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    chat_id: TELEGRAM_CHAT_ID,
+                    text: message,
+                    parse_mode: 'HTML'
+                })
+            });
+
+            if (!response.ok) {
+                throw new Error(`Telegram API xatosi: ${response.status}`);
+            }
+
+            return await response.json();
+        }
+
+        // 10. BUYURTMA FORMASINI YUBORISH VA CHEK CHIQARISH
+        document.getElementById('orderForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const nameVal = fullNameInput.value.trim();
+            const phoneVal = phoneInput.value.trim();
+            const addressVal = document.getElementById('addressInput').value.trim();
+            const paymentVal = document.getElementById('paymentMethod').value;
+            const itemsVal = document.getElementById('orderItemsText').value.trim();
+
+            const errorBox = document.getElementById('formErrorBox');
+            const errorText = document.getElementById('formErrorText');
+            const submitBtn = document.getElementById('submitOrderBtn');
+            const submitBtnIcon = document.getElementById('submitBtnIcon');
+            const submitBtnText = document.getElementById('submitBtnText');
+
+            const phoneDigits = phoneVal.replace(/\D/g, '');
+
+            if (nameVal.length < 3) {
+                errorText.textContent = "Iltimos, ism va familiyangizni to'liq (kamida 3 ta harf) kiriting.";
+                errorBox.classList.remove('hidden');
+                fullNameInput.focus();
+                return;
+            }
+
+            if (phoneDigits.length !== 12 || !phoneDigits.startsWith('998')) {
+                errorText.textContent = "Telefon raqamingizni to'liq kiriting (masalan: +998 90 123 45 67).";
+                errorBox.classList.remove('hidden');
+                phoneInput.focus();
+                return;
+            }
+
+            if (addressVal.length < 4) {
+                errorText.textContent = "Iltimos, yetkazib berish manzilini kiriting.";
+                errorBox.classList.remove('hidden');
+                document.getElementById('addressInput').focus();
+                return;
+            }
+
+            if (itemsVal.length < 3) {
+                errorText.textContent = "Iltimos, savatchadan mahsulot tanlang yoki nima xarid qilmoqchiligingizni yozing.";
+                errorBox.classList.remove('hidden');
+                document.getElementById('orderItemsText').focus();
+                return;
+            }
+
+            errorBox.classList.add('hidden');
+
+            // Tugma yuklanish holati
+            submitBtn.disabled = true;
+            submitBtnIcon.className = "fa-solid fa-spinner fa-spin";
+            submitBtnText.textContent = "Buyurtma yuborilmoqda...";
+
+            const { totalPrice } = getCartSummary();
+            const orderId = Math.floor(1000 + Math.random() * 9000);
+            const totalText = totalPrice > 0 ? formatPrice(totalPrice) : "Operator hisoblaydi";
+
+            try {
+                await sendOrderToTelegram({
+                    orderId,
+                    fullName: nameVal,
+                    phone: phoneVal,
+                    address: addressVal,
+                    payment: paymentVal,
+                    items: itemsVal,
+                    total: totalText
+                });
+                showToast("Buyurtmangiz Telegram botga muvaffaqiyatli yuborildi!", "success");
+            } catch (err) {
+                console.error("Telegram yuborish xatosi:", err);
+                showToast("Buyurtma qabul qilindi!", "info");
+            } finally {
+                submitBtn.disabled = false;
+                submitBtnIcon.className = "fa-solid fa-paper-plane";
+                submitBtnText.textContent = "Buyurtmani tasdiqlash va yuborish";
+            }
+
+            // Chek modalini to'ldirish
+            document.getElementById('receiptOrderId').textContent = orderId;
+            document.getElementById('receiptName').textContent = nameVal;
+            document.getElementById('receiptPhone').textContent = phoneVal;
+            document.getElementById('receiptAddress').textContent = addressVal;
+            document.getElementById('receiptPayment').textContent = paymentVal;
+            document.getElementById('receiptItems').textContent = itemsVal;
+            document.getElementById('receiptTotal').textContent = totalText;
+
+            const modal = document.getElementById('receiptModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            // Savatcha va formani tozalash
+            cart = {};
+            renderProducts();
+            renderCartUI();
+            this.reset();
+            phoneInput.value = '+998 ';
+        });
+
+        function closeReceiptModal() {
+            const modal = document.getElementById('receiptModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 11. TOAST BILDIRISHNOMA TIZIMI
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const isSuccess = type === 'success';
+
+            toast.className = `toast-enter pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl shadow-xl border text-sm font-semibold ${
+                isSuccess 
+                ? 'bg-slate-900 text-white border-slate-800' 
+                : 'bg-white text-slate-800 border-slate-200'
+            }`;
+
+            toast.innerHTML = `
+                <span class="w-7 h-7 rounded-xl flex items-center justify-center ${isSuccess ? 'bg-brand-500 text-white' : 'bg-amber-100 text-amber-600'}">
+                    <i class="fa-solid ${isSuccess ? 'fa-check' : 'fa-info'}"></i>
+                </span>
+                <span>${message}</span>
+            `;
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('toast-enter');
+                toast.classList.add('toast-show');
+            });
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(120%)';
+                setTimeout(() => toast.remove(), 400);
+            }, 2800);
+        }
+
+        // 12. SAYT HTML KODINI YUKLAB OLISH FUNKSIYASI
+        function downloadSiteHtml() {
+            try {
+                const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+                const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+                const link = document.createElement("a");
+                link.href = URL.createObjectURL(blob);
+                link.download = "baraka-market.html";
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(link.href);
+                showToast("Sayt kodi (baraka-market.html) yuklab olindi!", "success");
+            } catch (err) {
+                showToast("Yuklab olishda xatolik yuz berdi.", "info");
+            }
+        }
+
+        // 13. SCROLL-REVEAL ANIMATSIYASI VA ISHGA TUSHIRISH
+        function initScrollReveal() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderCategories();
+            renderProducts();
+            renderCartUI();
+            initScrollReveal();
+        });
+    </script>
+</body>
+</html>
